@@ -29,7 +29,7 @@ git clone https://github.com/imrankhan57/WeatherApp.git
 Step 4: Build Docker Image
 From inside ~/WheatherApp:
 
-docker build -t WeatherApp .
+docker build -t weatherapp .
 
 
 Step 5: Run Container
@@ -37,9 +37,8 @@ Step 5: Run Container
 Use your real API key in the environment variable.
 Run container mapping host:80 → container:80:
 
-docker run -d --name weather1 -p 80:80 \
-  -e OPENWEATHER_API_KEY=YOUR_API_KEY \
-  weather-app
+docker run -d --name weather1 -p 80:80 -e OPENWEATHER_API_KEY=YOUR_API_KEY weatherapp
+
 (Replace your API key here, you can also get free API key from https://home.openweathermap.org/api_keys)
 
 Verify:
