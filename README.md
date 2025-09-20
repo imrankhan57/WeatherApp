@@ -1,57 +1,69 @@
-Step 1: Install Prerequisites
-# Update system
+# Weather Web App Deployment (Docker / CentOS 9 Stream)
+
+A step-by-step guide to deploy the **Weather Web App** in a Docker container on CentOS 9 Stream.
+
+---
+
+## Prerequisites
+- CentOS 9 Stream host (example: `mn1`)
+- OpenWeatherMap API key ([Get one here](https://home.openweathermap.org/api_keys))
+
+---
+
+## 1. Install Docker
+
+```bash
 sudo dnf update -y
-
-# Install dependencies
 sudo dnf -y install dnf-plugins-core
-
-# Enable Docker CE repo
 sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-
-# Install Docker
 sudo dnf install -y docker-ce docker-ce-cli containerd.io
-
-# Enable and start Docker
 sudo systemctl enable --now docker
-
-# Verify
 docker --version
-
-
-Step 2: Create App Directory
+2. Prepare App Directory
+bash
+Copy code
 mkdir -p ~/WeatherApp
 cd ~/WeatherApp
-
-
-Step 3: Clone the repo
+3. Clone the Repository
+bash
+Copy code
 git clone https://github.com/imrankhan57/WeatherApp.git
-
-Step 4: Build Docker Image
-From inside ~/WheatherApp:
-
+cd WeatherApp
+4. Build Docker Image
+bash
+Copy code
 docker build -t weatherapp .
+5. Run Container
+Map host port 80 to container port 80 and pass your API key:
 
+bash
+Copy code
+docker run -d --name weather1 -p 80:80 \
+  -e OPENWEATHER_API_KEY=YOUR_API_KEY \
+  weatherapp
+Replace YOUR_API_KEY with your OpenWeatherMap API key.
 
-Step 5: Run Container
-
-Use your real API key in the environment variable.
-Run container mapping host:80 → container:80:
-
-docker run -d --name weather1 -p 80:80 -e OPENWEATHER_API_KEY=YOUR_API_KEY weatherapp
-
-(Replace your API key here, you can also get free API key from https://home.openweathermap.org/api_keys)
-
-Verify:
+6. Verify Container
+bash
+Copy code
 docker ps
+7. Access the Web App
+Open your browser:
 
-Open in browser → http://<yourvmIP>/
-(If accessing from LAN/WAN, ensure firewall allows port 80.)
+cpp
+Copy code
+http://<your-server-ip>/
+Ensure firewall allows port 80 for LAN/WAN access.
 
+8. Configure Firewall
+bash
+Copy code
 sudo firewall-cmd --permanent --add-port=80/tcp
 sudo firewall-cmd --reload
+Optional: Flush Docker iptables if experiencing connectivity issues:
 
-Sometime DOCKER firewall rules also drops packets so run the below cmd to Flush DOCKER iptables Chain
+bash
+Copy code
 iptables -L
 iptables -F DOCKER
-iptables -L
-systemctl restart docker
+sudo systemctl restart docker
