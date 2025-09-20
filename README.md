@@ -20,24 +20,16 @@ sudo dnf install -y docker-ce docker-ce-cli containerd.io
 sudo systemctl enable --now docker
 docker --version
 2. Prepare App Directory
-bash
-Copy code
 mkdir -p ~/WeatherApp
 cd ~/WeatherApp
 3. Clone the Repository
-bash
-Copy code
 git clone https://github.com/imrankhan57/WeatherApp.git
 cd WeatherApp
 4. Build Docker Image
-bash
-Copy code
 docker build -t weatherapp .
 5. Run Container
 Map host port 80 to container port 80 and pass your API key:
 
-bash
-Copy code
 docker run -d --name weather1 -p 80:80 \
   -e OPENWEATHER_API_KEY=YOUR_API_KEY \
   weatherapp
